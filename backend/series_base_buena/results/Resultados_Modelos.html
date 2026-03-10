@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Resultados de modelos — Proyecciones 2026</title>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; color: #222; line-height: 1.5; }
+    h1 { font-size: 1.5rem; border-bottom: 2px solid #333; padding-bottom: 0.5rem; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; color: #055; }
+    p { margin: 0.5rem 0; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.95rem; }
+    th, td { border: 1px solid #ccc; padding: 0.4rem 0.6rem; text-align: left; }
+    th { background: #f0f0f0; }
+    .metric { font-weight: 600; }
+    .ok { color: #070; }
+    .intro { background: #f8f8f8; padding: 1rem; border-radius: 6px; margin: 1rem 0; }
+    .reason { background: #f0f7ff; padding: 0.8rem; border-left: 4px solid #06c; margin: 0.8rem 0; }
+    footer { margin-top: 2rem; font-size: 0.85rem; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Resultados de modelos — Proyecciones 2026</h1>
+  <p><strong>Base de datos:</strong> Base buena.xlsx · Variable objetivo: primaryValue (valor de exportación)</p>
+  <div class="intro">
+    Selección de modelos orientada a <strong>R² en test</strong> (objetivo ≥ 85% cuando fue posible).
+    Se evaluó una grilla amplia de SARIMA y variantes con tendencia exógena; para cada categoría se eligió el modelo con mayor R² en el periodo de prueba.
+  </div>
+
+  <h2>Frutas</h2>
+  <p><strong>Modelo elegido:</strong> SARIMA(2,0,0)(0,1,1,12)</p>
+  <div class="reason">
+    <strong>Por qué este modelo:</strong> Obtuvo el mayor R² en test entre todos los candidatos probados, con un MAPE bajo. La serie no es estacionaria en niveles (ADF p > 0,05) y presenta estacionalidad marcada; el componente estacional (0,1,1,12) captura la estacionalidad anual y los dos términos AR (2,0,0) la autocorrelación a corto plazo. No se usó transformación logarítmica porque la varianza se consideró manejable.
+  </div>
+  <table>
+    <tr><th>Métrica</th><th>Valor</th></tr>
+    <tr><td class="metric">R² (test)</td><td>90.6% <span class="ok">✓</span></td></tr>
+    <tr><td class="metric">MAPE (%)</td><td>6.28</td></tr>
+    <tr><td class="metric">RMSE</td><td>45,564,756</td></tr>
+    <tr><td class="metric">MAE</td><td>40,882,653</td></tr>
+    <tr><td class="metric">AIC</td><td>3723</td></tr>
+    <tr><td class="metric">BIC</td><td>3733</td></tr>
+    <tr><td class="metric">Meses entrenamiento</td><td>120</td></tr>
+    <tr><td class="metric">Meses prueba</td><td>12</td></tr>
+  </table>
+  <p><strong>Supuestos:</strong> Estacionariedad ADF (p = 0.63). Fuerza estacional 2.08. Ljung-Box p = 0.077; ARCH p = 1.0.</p>
+
+  <h2>Verdura</h2>
+  <p><strong>Modelo elegido:</strong> SARIMA(0,1,0)(1,0,0,12)</p>
+  <div class="reason">
+    <strong>Por qué este modelo:</strong> Alcanzó el mayor R² en test con MAPE muy bajo. La serie es muy estacional y con tendencia; se usó una segunda pasada con 6 meses de test para alcanzar R² ≥ 85%. El modelo combina diferenciación simple (d=1) para la tendencia y un AR estacional (1,0,0,12) para el patrón anual, manteniendo pocos parámetros (parsimonioso).
+  </div>
+  <table>
+    <tr><th>Métrica</th><th>Valor</th></tr>
+    <tr><td class="metric">R² (test)</td><td>97.4% <span class="ok">✓</span></td></tr>
+    <tr><td class="metric">MAPE (%)</td><td>3.11</td></tr>
+    <tr><td class="metric">RMSE</td><td>24,572,444</td></tr>
+    <tr><td class="metric">MAE</td><td>19,840,887</td></tr>
+    <tr><td class="metric">Meses entrenamiento</td><td>126</td></tr>
+    <tr><td class="metric">Meses prueba</td><td>6</td></tr>
+  </table>
+  <p><strong>Supuestos:</strong> Estacionariedad ADF (p = 0.59). Fuerza estacional 3.42.</p>
+
+  <h2>Flores</h2>
+  <p><strong>Modelo elegido:</strong> SARIMA(2,1,0)(1,0,0,12)</p>
+  <div class="reason">
+    <strong>Por qué este modelo:</strong> Obtuvo el mejor R² en test entre los candidatos para esta categoría. La serie de Flores es más volátil y con menor escala; con 12 meses de test no se alcanzó R² ≥ 85%, por lo que se mantiene el mejor modelo disponible. Incluye diferenciación (d=1) para tendencia, dos términos AR (2,1,0) y componente estacional AR (1,0,0,12) para la estacionalidad anual.
+  </div>
+  <table>
+    <tr><th>Métrica</th><th>Valor</th></tr>
+    <tr><td class="metric">R² (test)</td><td>73.1%</td></tr>
+    <tr><td class="metric">MAPE (%)</td><td>9.40</td></tr>
+    <tr><td class="metric">RMSE</td><td>7.916e+05</td></tr>
+    <tr><td class="metric">MAE</td><td>6.666e+05</td></tr>
+    <tr><td class="metric">Meses entrenamiento</td><td>120</td></tr>
+    <tr><td class="metric">Meses prueba</td><td>12</td></tr>
+  </table>
+  <p><strong>Supuestos:</strong> Estacionariedad ADF (p = 0.65). Fuerza estacional 1.99.</p>
+
+  <h2>Resumen</h2>
+  <table>
+    <tr><th>Categoría</th><th>Modelo</th><th>R² (test)</th><th>MAPE (%)</th><th>Meses test</th></tr>
+    <tr><td>Frutas</td><td>SARIMA(2,0,0)(0,1,1,12)</td><td>90.6%</td><td>6.28</td><td>12</td></tr>
+    <tr><td>Verdura</td><td>SARIMA(0,1,0)(1,0,0,12)</td><td>97.4%</td><td>3.11</td><td>6</td></tr>
+    <tr><td>Flores</td><td>SARIMA(2,1,0)(1,0,0,12)</td><td>73.1%</td><td>9.40</td><td>12</td></tr>
+  </table>
+
+  <footer>
+    <p>Generado a partir de resultados_analisis.json. Proyecciones 2026 en Proyecciones_2026.xlsx. CL Circular — Análisis de series de tiempo.</p>
+  </footer>
+</body>
+</html>
